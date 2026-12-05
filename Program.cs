@@ -195,42 +195,42 @@
 //     public int Score { get; set; }
 // }
 
-using System;
-using System.IO;
-using System.Text.Json;
-using System.Text.Encodings.Web;
+// using System;
+// using System.IO;
+// using System.Text.Json;
+// using System.Text.Encodings.Web;
 
-class Program
-{
-    static void Main()
-    {
-        Book myBook = new Book
-        {
-            Title = "Война и мир",
-            Author = "Лев Толстой",
-            Year = 1869
-        };
+// class Program
+// {
+//     static void Main()
+//     {
+//         Book myBook = new Book
+//         {
+//             Title = "Война и мир",
+//             Author = "Лев Толстой",
+//             Year = 1869
+//         };
 
-        JsonSerializerOptions options = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        };
+//         JsonSerializerOptions options = new JsonSerializerOptions
+//         {
+//             WriteIndented = true,
+//             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+//         };
 
-        string json = JsonSerializer.Serialize(myBook, options);
+//         string json = JsonSerializer.Serialize(myBook, options);
 
-        File.WriteAllText("book.json", json);
+//         File.WriteAllText("book.json", json);
 
-        Console.WriteLine("Информация о книге сохранена в book.json:");
-        Console.WriteLine(json);
-    }
-}
-class Book
-{
-    public string Title { get; set; } = "";
-    public string Author { get; set; } = "";
-    public int Year { get; set; }
-}
+//         Console.WriteLine("Информация о книге сохранена в book.json:");
+//         Console.WriteLine(json);
+//     }
+// }
+// class Book
+// {
+//     public string Title { get; set; } = "";
+//     public string Author { get; set; } = "";
+//     public int Year { get; set; }
+// }
 
 // using System;
 // using System.IO;
@@ -272,9 +272,9 @@ class Book
 //     }
 // }
 
-class City
-{
-    public string Name { get; set; } = "";
-    public string Country { get; set; } = "";
-    public int Population { get; set; }
-}
+// class City
+// {
+//     public string Name { get; set; } = "";
+//     public string Country { get; set; } = "";
+//     public int Population { get; set; }
+// }

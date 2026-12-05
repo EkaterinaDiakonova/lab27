@@ -231,3 +231,50 @@ class Book
     public string Author { get; set; } = "";
     public int Year { get; set; }
 }
+
+// using System;
+// using System.IO;
+// using System.Text.Json;
+// using System.Text.Encodings.Web;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         City myCity = new City
+//         {
+//             Name = "Москва",
+//             Country = "Россия",
+//             Population = 13000000
+//         };
+
+//         JsonSerializerOptions options = new JsonSerializerOptions
+//         {
+//             WriteIndented = true,
+//             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+//         };
+
+//         string json = JsonSerializer.Serialize(myCity, options);
+//         File.WriteAllText("city.json", json);
+//         Console.WriteLine("Объект города сохранен в city.json\n");
+
+//         string readJson = File.ReadAllText("city.json");
+
+//         City? restoredCity = JsonSerializer.Deserialize<City>(readJson);
+
+//         if (restoredCity != null)
+//         {
+//             Console.WriteLine("Данные города:");
+//             Console.WriteLine($"Название: {restoredCity.Name}");
+//             Console.WriteLine($"Страна: {restoredCity.Country}");
+//             Console.WriteLine($"Население: {restoredCity.Population} чел.");
+//         }
+//     }
+// }
+
+class City
+{
+    public string Name { get; set; } = "";
+    public string Country { get; set; } = "";
+    public int Population { get; set; }
+}

@@ -1,1 +1,196 @@
-﻿Console.WriteLine("Hello, World!");
+﻿// using System.IO;
+// using System;
+// using System.Text.Json;
+// using System.Text.Encodings.Web;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         Student student = new Student
+//         {
+//             Name = "Екатерина",
+//             Group = "ИСП-251",
+//             Score = 80,
+//             Course = 2
+//         };
+
+//         JsonSerializerOptions options = new JsonSerializerOptions
+//         {
+//             WriteIndented = true,
+//             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+//         };
+
+//         string json = JsonSerializer.Serialize(student, options);
+
+//         File.WriteAllText("student.json", json);
+//         Console.WriteLine("Данные сохранены в student.json");
+//     }
+// }
+
+// class Student
+// {
+//     public string Name { get; set; } = "";
+//     public string Group { get; set; } = "";
+//     public int Score { get; set; }
+//     public int Course { get; set; }
+// }
+
+// using System;
+// using System.IO;
+// using System.Text.Json;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         string json = File.ReadAllText("student.json");
+
+//         Student? student = JsonSerializer.Deserialize<Student>(json);
+
+//         if (student != null)
+//         {
+//             Console.WriteLine($"Имя: {student.Name}");
+//             Console.WriteLine($"Группа: {student.Group}");
+//             Console.WriteLine($"Баллы: {student.Score}");
+//         }
+//         else
+//         {
+//             Console.WriteLine("В файле нет объекта студента.");
+//         }
+//     }
+// }
+
+// class Student
+// {
+//     public string Name { get; set; } = "";
+//     public string Group { get; set; } = "";
+//     public int Score { get; set; }
+// }
+
+// using System;
+// using System.Collections.Generic;
+// using System.IO;
+// using System.Text.Json;
+// using System.Text.Encodings.Web;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         List<Student> students = new List<Student>
+//         {
+//             new Student { Name = "Анна", Group = "ИС-21", Score = 90 },
+//             new Student { Name = "Иван", Group = "ИС-21", Score = 75 },
+//             new Student { Name = "Олег", Group = "ИС-22", Score = 82 }
+//         };
+//         students.Add(new Student { Name = "Мария", Group = "ИС-23", Score = 55 });
+//         students.Add(new Student { Name = "Соня", Group = "ИС-25", Score = 100 });
+        
+//         JsonSerializerOptions options = new JsonSerializerOptions
+//         {
+//             WriteIndented = true,
+//             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+//         };
+
+//         string json = JsonSerializer.Serialize(students, options);
+
+//         File.WriteAllText("students.json", json);
+
+//         Console.WriteLine("Список студентов сохранён.");
+//         Console.WriteLine(json);
+//     }
+// }
+
+// class Student
+// {
+//     public string Name { get; set; } = "";
+//     public string Group { get; set; } = "";
+//     public int Score { get; set; }
+// }
+
+// using System;
+// using System.Collections.Generic;
+// using System.IO;
+// using System.Text.Json;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         string json = File.ReadAllText("students.json");
+
+//         List<Student>? students =
+//             JsonSerializer.Deserialize<List<Student>>(json);
+
+//         if (students == null)
+//         {
+//             Console.WriteLine("Список не найден в JSON.");
+//             return;
+//         }
+
+//         Console.WriteLine($"Количество студентов: {students.Count}");
+
+//         foreach (Student student in students)
+//         {
+//             Console.WriteLine(
+//                 $"{student.Name} | {student.Group} | {student.Score}"
+//             );
+//         }
+//     }
+// }
+
+// class Student
+// {
+//     public string Name { get; set; } = "";
+//     public string Group { get; set; } = "";
+//     public int Score { get; set; }
+// }
+
+using System;
+using System.IO;
+using System.Text.Json;
+
+class Program
+{
+    static void Main()
+    {
+        string path = "student.json";
+
+        try
+        {
+            string json = File.ReadAllText(path);
+
+            Student? student = JsonSerializer.Deserialize<Student>(json);
+
+            if (student == null)
+            {
+                Console.WriteLine("В файле нет объекта студента.");
+                return;
+            }
+
+            Console.WriteLine($"Имя: {student.Name}");
+            Console.WriteLine($"Группа: {student.Group}");
+            Console.WriteLine($"Баллы: {student.Score}");
+        }
+        catch (FileNotFoundException)
+        {
+            Console.WriteLine("Ошибка: файл не найден.");
+        }
+        catch (JsonException)
+        {
+            Console.WriteLine("Ошибка: JSON имеет неверный формат.");
+        }
+        catch (IOException)
+        {
+            Console.WriteLine("Ошибка чтения файла.");
+        }
+    }
+}
+
+class Student
+{
+    public string Name { get; set; } = "";
+    public string Group { get; set; } = "";
+    public int Score { get; set; }
+}

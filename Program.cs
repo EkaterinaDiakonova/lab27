@@ -147,50 +147,87 @@
 //     public int Score { get; set; }
 // }
 
+// using System;
+// using System.IO;
+// using System.Text.Json;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         string path = "student.json";
+
+//         try
+//         {
+//             string json = File.ReadAllText(path);
+
+//             Student? student = JsonSerializer.Deserialize<Student>(json);
+
+//             if (student == null)
+//             {
+//                 Console.WriteLine("В файле нет объекта студента.");
+//                 return;
+//             }
+
+//             Console.WriteLine($"Имя: {student.Name}");
+//             Console.WriteLine($"Группа: {student.Group}");
+//             Console.WriteLine($"Баллы: {student.Score}");
+//         }
+//         catch (FileNotFoundException)
+//         {
+//             Console.WriteLine("Ошибка: файл не найден.");
+//         }
+//         catch (JsonException)
+//         {
+//             Console.WriteLine("Ошибка: JSON имеет неверный формат.");
+//         }
+//         catch (IOException)
+//         {
+//             Console.WriteLine("Ошибка чтения файла.");
+//         }
+//     }
+// }
+
+// class Student
+// {
+//     public string Name { get; set; } = "";
+//     public string Group { get; set; } = "";
+//     public int Score { get; set; }
+// }
+
 using System;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 class Program
 {
     static void Main()
     {
-        string path = "student.json";
-
-        try
+        Book myBook = new Book
         {
-            string json = File.ReadAllText(path);
+            Title = "Война и мир",
+            Author = "Лев Толстой",
+            Year = 1869
+        };
 
-            Student? student = JsonSerializer.Deserialize<Student>(json);
+        JsonSerializerOptions options = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        };
 
-            if (student == null)
-            {
-                Console.WriteLine("В файле нет объекта студента.");
-                return;
-            }
+        string json = JsonSerializer.Serialize(myBook, options);
 
-            Console.WriteLine($"Имя: {student.Name}");
-            Console.WriteLine($"Группа: {student.Group}");
-            Console.WriteLine($"Баллы: {student.Score}");
-        }
-        catch (FileNotFoundException)
-        {
-            Console.WriteLine("Ошибка: файл не найден.");
-        }
-        catch (JsonException)
-        {
-            Console.WriteLine("Ошибка: JSON имеет неверный формат.");
-        }
-        catch (IOException)
-        {
-            Console.WriteLine("Ошибка чтения файла.");
-        }
+        File.WriteAllText("book.json", json);
+
+        Console.WriteLine("Информация о книге сохранена в book.json:");
+        Console.WriteLine(json);
     }
 }
-
-class Student
+class Book
 {
-    public string Name { get; set; } = "";
-    public string Group { get; set; } = "";
-    public int Score { get; set; }
+    public string Title { get; set; } = "";
+    public string Author { get; set; } = "";
+    public int Year { get; set; }
 }
